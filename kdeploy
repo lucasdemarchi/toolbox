@@ -48,7 +48,11 @@ bootloader() {
 	# shellcheck disable=SC1091
 	. /etc/os-release
 
-	update-grub
+	if [[ "$ID_LIKE" == "arch" ]] || [[ "$ID" == "arch" ]]; then
+		grub-mkconfig -o /boot/grub/grub.cfg
+  elif [[ "$ID_LIKE" == "debian" ]]; then
+		update-grub
+	fi
 }
 
 reboot() {
@@ -327,7 +331,7 @@ install_kernel() {
 }
 
 install_modules() {
-	make "-j$(nproc)" ARCH="$ARCH" INSTALL_MOD_PATH="$OPT_TMPDIR" modules_install
+	make "-j$(nproc)" ARCH="$ARCH" INSTALL_MOD_STRIP=1 INSTALL_MOD_PATH="$OPT_TMPDIR" modules_install
 }
 
 install_extra_modules() {
