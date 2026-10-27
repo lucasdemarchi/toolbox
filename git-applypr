@@ -110,7 +110,7 @@ fi
 trailers_str="git log --format=%B -1 "
 trailers_str+="| git interpret-trailers --no-divider --where=end --if-exists=addIfDifferent ${trailers[*]} "
 if [[ -n "$OPT_SIGN" ]]; then
-	trailers_str+="--if-exists=replace --trailer '$OPT_SIGN' "
+	trailers_str+="--if-exists=addIfDifferent --trailer '$OPT_SIGN' "
 fi
 trailers_str+="| git commit --amend -F-"
 
